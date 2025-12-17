@@ -1,0 +1,17 @@
+{
+  "name": "dryad-generator",
+  "version": "1.0.0",
+  "description": "DRYAD Radio Authentication Sheet Generator",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "keywords": ["dryad", "radio", "authentication", "military"],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.18.2",
+    "ejs": "^3.1.9"
+  }
+}

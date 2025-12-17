@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DRYAD Authentication Sheet - Letter Size</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        @page {
+            size: letter;
+            margin: 0.25in;
+        }
+
+        @media print {
+            .no-print {
+                display: none !important;
+            }
+            .page-break {
+                page-break-before: always;
+            }
+        }
+
+        body {
+            font-family: 'Courier New', monospace;
+            font-size: 9pt;
+            line-height: 1.2;
+        }
+
+        .print-controls {
+            background: #333;
+            color: white;
+            padding: 10px 20px;
+            text-align: center;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+        }
+
+        .print-controls button {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 10px 30px;
+            font-size: 16px;
+            cursor: pointer;
+            margin: 0 10px;
+            border-radius: 4px;
+        }
+
+        .print-controls button:hover {
+            background: #45a049;
+        }
+
+        .print-controls a {
+            color: #4CAF50;
+            margin-left: 20px;
+            font-size: 16px;
+            text-decoration: none;
+            padding: 10px 20px;
+            border: 2px solid #4CAF50;
+            border-radius: 4px;
+        }
+
+        .print-controls a:hover {
+            background: #4CAF50;
+            color: white;
+        }
+
+        .page {
+            width: 8in;
+            min-height: 10.5in;
+            margin: 60px auto 20px;
+            padding: 0.25in;
+            background: white;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+        }
+
+        @media print {
+            .page {
+                width: 100%;
+                min-height: auto;
+                margin: 0;
+                padding: 0;
+                box-shadow: none;
+            }
+        }
+
+        .header {
+            text-align: center;
+            border: 2px solid black;
+            padding: 5px;
+            margin-bottom: 10px;
+        }
+
+        .classification {
+            font-weight: bold;
+            font-size: 10pt;
+            color: #ff0000;
+        }
+
+        .sheet-title {
+            font-size: 14pt;
+            font-weight: bold;
+            margin: 5px 0;
+        }
+
+        .sheet-info {
+            display: flex;
+            justify-content: space-between;
+            font-size: 8pt;
+            margin-top: 5px;
+        }
+
+        .dryad-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 8pt;
+            margin-bottom: 15px;
+        }
+
+        .dryad-table th,
+        .dryad-table td {
+            border: 1px solid black;
+            padding: 2px;
+            text-align: center;
+            height: 18px;
+        }
+
+        .dryad-table th {
+            background: #e0e0e0;
+            font-weight: bold;
+        }
+
+        .dryad-table .day-col {
+            width: 30px;
+            background: #f0f0f0;
+            font-weight: bold;
+        }
+
+        .dryad-table td.code {
+            font-family: 'Courier New', monospace;
+            letter-spacing: 1px;
+        }
+
+        .emergency-section {
+            border: 2px solid #8B0000;
+            padding: 10px;
+            margin-top: 10px;
+        }
+
+        .emergency-section h3 {
+            color: #8B0000;
+            font-size: 11pt;
+            margin-bottom: 8px;
+            text-align: center;
+            border-bottom: 1px solid #8B0000;
+            padding-bottom: 5px;
+        }
+
+        .emergency-codes {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .emergency-code-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 5px;
+            background: #fff0f0;
+            border: 1px solid #8B0000;
+        }
+
+        .emergency-code-item .label {
+            font-weight: bold;
+            font-size: 8pt;
+        }
+
+        .emergency-code-item .code {
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+            color: #8B0000;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 10px;
+            font-size: 8pt;
+            border-top: 1px solid black;
+            padding-top: 5px;
+        }
+
+        /* Instructions Page */
+        .instructions-page {
+            padding: 0.5in;
+        }
+
+        .instructions-page h1 {
+            text-align: center;
+            font-size: 16pt;
+            margin-bottom: 20px;
+            border-bottom: 2px solid black;
+            padding-bottom: 10px;
+        }
+
+        .instructions-page h2 {
+            font-size: 12pt;
+            margin: 15px 0 10px;
+            color: #333;
+        }
+
+        .instructions-page p,
+        .instructions-page li {
+            font-family: Arial, sans-serif;
+            font-size: 10pt;
+            line-height: 1.6;
+            margin-bottom: 8px;
+        }
+
+        .instructions-page ol,
+        .instructions-page ul {
+            margin-left: 25px;
+        }
+
+        .example-box {
+            background: #f5f5f5;
+            border: 1px solid #ccc;
+            padding: 15px;
+            margin: 10px 0;
+            font-family: 'Courier New', monospace;
+        }
+
+        .example-box .title {
+            font-weight: bold;
+            margin-bottom: 10px;
+            font-family: Arial, sans-serif;
+        }
+
+        .warning-box {
+            background: #fff3cd;
+            border: 2px solid #ffc107;
+            padding: 10px;
+            margin: 15px 0;
+        }
+
+        .warning-box strong {
+            color: #856404;
+        }
+
+        .phonetic-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 10px 0;
+        }
+
+        .phonetic-table td {
+            border: 1px solid #ccc;
+            padding: 3px 8px;
+            font-size: 9pt;
+        }
+
+        .phonetic-table td:first-child {
+            font-weight: bold;
+            width: 30px;
+            text-align: center;
+            background: #f0f0f0;
+        }
+    </style>
+</head>
+<body>
+    <div class="print-controls no-print">
+        <button onclick="window.print()">🖨️ Print DRYAD Sheet</button>
+        <a href="/">← Back to Generator</a>
+    </div>
+
+    <!-- Page 1: DRYAD Sheet -->
+    <div class="page">
+        <div class="header">
+            <div class="classification"><%= dryad.classification %></div>
+            <div class="sheet-title">DRYAD NUMERAL CIPHER / AUTHENTICATION SYSTEM</div>
+            <div class="sheet-info">
+                <span>SHEET ID: <%= dryad.sheetId %></span>
+                <span>VALID: <%= dryad.validFrom %> to <%= dryad.validTo %></span>
+                <span>GENERATED: <%= new Date(dryad.generatedAt).toLocaleDateString() %></span>
+            </div>
+        </div>
+
+        <table class="dryad-table">
+            <thead>
+                <tr>
+                    <th class="day-col">DAY</th>
+                    <% dryad.columnLabels.forEach(function(label) { %>
+                        <th><%= label %></th>
+                    <% }); %>
+                </tr>
+            </thead>
+            <tbody>
+                <% dryad.matrix.forEach(function(row) { %>
+                    <tr>
+                        <td class="day-col"><%= row.day %></td>
+                        <% row.cells.forEach(function(cell) { %>
+                            <td class="code"><%= cell.code %></td>
+                        <% }); %>
+                    </tr>
+                <% }); %>
+            </tbody>
+        </table>
+
+        <div class="emergency-section">
+            <h3>⚠️ EMERGENCY / DURESS CODES</h3>
+            <div class="emergency-codes">
+                <div class="emergency-code-item">
+                    <span class="label">DURESS CODE:</span>
+                    <span class="code"><%= dryad.emergencyCodes.duressCode.word %></span>
+                </div>
+                <div class="emergency-code-item">
+                    <span class="label">EMERGENCY AUTH:</span>
+                    <span class="code"><%= dryad.emergencyCodes.emergencyAuthentication.word %></span>
+                </div>
+                <div class="emergency-code-item">
+                    <span class="label">COMPROMISED:</span>
+                    <span class="code"><%= dryad.emergencyCodes.compromisedCode.word %></span>
+                </div>
+                <div class="emergency-code-item">
+                    <span class="label">ALL CLEAR:</span>
+                    <span class="code"><%= dryad.emergencyCodes.allClearCode.word %></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <div class="classification"><%= dryad.classification %></div>
+            DESTROY BY BURNING OR SHREDDING WHEN NO LONGER NEEDED
+        </div>
+    </div>
+
+    <!-- Page 2: Instructions -->
+    <div class="page page-break instructions-page">
+        <h1>DRYAD AUTHENTICATION SYSTEM - INSTRUCTIONS</h1>
+
+        <h2>1. How to Use the DRYAD Sheet</h2>
+        <ol>
+            <li><strong>Find today's row:</strong> Locate the row corresponding to the current day of the month (1-31).</li>
+            <li><strong>Challenger sends a challenge:</strong> The challenger selects a random column letter (A-Z) and transmits it.</li>
+            <li><strong>Responder authenticates:</strong> The responder looks up the intersection of today's row and the challenged column, then transmits the 2-letter code found there.</li>
+            <li><strong>Verify the response:</strong> The challenger confirms the response matches their sheet.</li>
+        </ol>
+
+        <div class="example-box">
+            <div class="title">EXAMPLE (Day 15, Column "G" challenged):</div>
+            <strong>Station 1:</strong> "Station 2, authenticate GOLF."<br>
+            <strong>Station 2:</strong> (Looks up Day 15, Column G) "I authenticate KILO MIKE."<br>
+            <strong>Station 1:</strong> (Verifies the code matches) "Roger, authenticated."
+        </div>
+
+        <h2>2. Emergency / Duress Codes</h2>
+        <ul>
+            <li><strong>DURESS CODE (<%= dryad.emergencyCodes.duressCode.word %>):</strong> Use this word if you are being forced to communicate under coercion. It alerts the receiving station without alerting captors.</li>
+            <li><strong>EMERGENCY AUTH (<%= dryad.emergencyCodes.emergencyAuthentication.word %>):</strong> Use for emergency authentication when standard procedures cannot be followed.</li>
+            <li><strong>COMPROMISED (<%= dryad.emergencyCodes.compromisedCode.word %>):</strong> Use to indicate that your DRYAD sheet has been compromised and should no longer be trusted.</li>
+            <li><strong>ALL CLEAR (<%= dryad.emergencyCodes.allClearCode.word %>):</strong> Use to indicate a previous emergency situation has been resolved.</li>
+        </ul>
+
+        <div class="warning-box">
+            <strong>⚠️ SECURITY WARNINGS:</strong>
+            <ul>
+                <li>Never transmit the full DRYAD matrix over the radio.</li>
+                <li>Protect this sheet as you would any authentication material.</li>
+                <li>Destroy by burning or shredding when the validity period expires.</li>
+                <li>If lost or stolen, immediately report and request new sheets.</li>
+                <li>All personnel using the same net must have matching sheets.</li>
+            </ul>
+        </div>
+
+        <div class="footer">
+            <div class="classification"><%= dryad.classification %></div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DRYAD Radio Authentication Sheet Generator</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📻 DRYAD Generator</h1>
+            <p class="subtitle">Radio Authentication Sheet Generator</p>
+        </header>
+
+        <main>
+            <section class="intro">
+                <h2>What is DRYAD?</h2>
+                <p>DRYAD is a radio authentication system used to verify the identity of personnel communicating over unsecured radio channels. It provides a simple challenge-response mechanism using a pre-shared code matrix.</p>
+            </section>
+
+            <section class="print-options">
+                <h2>Generate & Print DRYAD Sheets</h2>
+                <p>Select a print format below. Each option generates a new unique DRYAD sheet with random authentication codes.</p>
+
+                <div class="cards">
+                    <div class="card">
+                        <div class="card-icon">📄</div>
+                        <h3>Letter Size</h3>
+                        <p class="size">8.5" × 11"</p>
+                        <p>Full-size sheet with complete instructions on the second page. Ideal for office use or training materials.</p>
+                        <ul>
+                            <li>✓ Full DRYAD matrix</li>
+                            <li>✓ Emergency/Duress codes</li>
+                            <li>✓ Detailed instructions</li>
+                            <li>✓ NATO phonetic alphabet</li>
+                        </ul>
+                        <a href="/print/letter" class="btn btn-primary" target="_blank">Generate Letter Size</a>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-icon">📋</div>
+                        <h3>Medium Size</h3>
+                        <p class="size">7.5" × 5.1"</p>
+                        <p>Compact sheet suitable for field notebooks or smaller binders. Includes condensed instructions.</p>
+                        <ul>
+                            <li>✓ Full DRYAD matrix</li>
+                            <li>✓ Emergency/Duress codes</li>
+                            <li>✓ Quick reference instructions</li>
+                            <li>✓ NATO phonetic alphabet</li>
+                        </ul>
+                        <a href="/print/medium" class="btn btn-primary" target="_blank">Generate Medium Size</a>
+                    </div>
+                </div>
+            </section>
+
+            <section class="how-it-works">
+                <h2>How DRYAD Authentication Works</h2>
+                
+                <div class="steps">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h4>Find Today's Row</h4>
+                            <p>Locate the row corresponding to the current day of the month (1-31).</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h4>Challenger Sends Challenge</h4>
+                            <p>The challenger selects a random column letter (A-Z) and transmits it using the NATO phonetic alphabet.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h4>Responder Authenticates</h4>
+                            <p>The responder looks up the intersection of today's row and the challenged column, then transmits the 2-letter code.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <h4>Verify Response</h4>
+                            <p>The challenger confirms the response matches their sheet. If correct, the station is authenticated.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="example">
+                    <h4>Example Exchange</h4>
+                    <div class="example-content">
+                        <p><strong>Station 1:</strong> "Station 2, authenticate GOLF."</p>
+                        <p><strong>Station 2:</strong> (Looks up Day 15, Column G) "I authenticate KILO MIKE."</p>
+                        <p><strong>Station 1:</strong> (Verifies the code matches) "Roger, authenticated."</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="emergency-info">
+                <h2>⚠️ Emergency & Duress Codes</h2>
+                <p>Each DRYAD sheet includes special codes for emergency situations:</p>
+                
+                <div class="emergency-grid">
+                    <div class="emergency-item">
+                        <h4>Duress Code</h4>
+                        <p>Use when communicating under coercion. Alerts receiving stations without alerting captors.</p>
+                    </div>
+                    <div class="emergency-item">
+                        <h4>Emergency Authentication</h4>
+                        <p>For emergency authentication when standard procedures cannot be followed.</p>
+                    </div>
+                    <div class="emergency-item">
+                        <h4>Compromised Code</h4>
+                        <p>Indicates the DRYAD sheet has been compromised and should no longer be trusted.</p>
+                    </div>
+                    <div class="emergency-item">
+                        <h4>All Clear Code</h4>
+                        <p>Indicates a previous emergency situation has been resolved.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="security">
+                <h2>🔒 Security Guidelines</h2>
+                <ul class="security-list">
+                    <li>Never transmit the full DRYAD matrix over the radio</li>
+                    <li>Protect this sheet as you would any authentication material</li>
+                    <li>Destroy by burning or shredding when the validity period expires</li>
+                    <li>If lost or stolen, immediately report and request new sheets</li>
+                    <li>All personnel using the same radio net must have matching sheets</li>
+                    <li>Generate new sheets regularly (typically monthly)</li>
+                </ul>
+            </section>
+        </main>
+
+        <footer>
+            <p>DRYAD Generator - For Training Use Only</p>
+            <p class="disclaimer">This tool generates random authentication sheets for training and educational purposes.</p>
+        </footer>
+    </div>
+</body>
+</html>

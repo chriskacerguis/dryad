@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DRYAD Authentication Sheet - Medium Size (7.5" x 5.1")</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        @page {
+            size: 7.5in 5.1in;
+            margin: 0.1in;
+        }
+
+        @media print {
+            .no-print {
+                display: none !important;
+            }
+            .page-break {
+                page-break-before: always;
+            }
+        }
+
+        body {
+            font-family: 'Courier New', monospace;
+            font-size: 6pt;
+            line-height: 1.1;
+        }
+
+        .print-controls {
+            background: #333;
+            color: white;
+            padding: 10px 20px;
+            text-align: center;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+        }
+
+        .print-controls button {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 10px 30px;
+            font-size: 16px;
+            cursor: pointer;
+            margin: 0 10px;
+            border-radius: 4px;
+        }
+
+        .print-controls button:hover {
+            background: #45a049;
+        }
+
+        .print-controls a {
+            color: #4CAF50;
+            margin-left: 20px;
+            font-size: 16px;
+            text-decoration: none;
+            padding: 10px 20px;
+            border: 2px solid #4CAF50;
+            border-radius: 4px;
+        }
+
+        .print-controls a:hover {
+            background: #4CAF50;
+            color: white;
+        }
+
+        .page {
+            width: 7.3in;
+            height: 4.9in;
+            margin: 60px auto 20px;
+            padding: 0.1in;
+            background: white;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+
+        @media print {
+            .page {
+                width: 100%;
+                height: auto;
+                margin: 0;
+                padding: 0.1in;
+                box-shadow: none;
+            }
+        }
+
+        .header {
+            text-align: center;
+            border: 1px solid black;
+            padding: 2px;
+            margin-bottom: 4px;
+        }
+
+        .classification {
+            font-weight: bold;
+            font-size: 6pt;
+            color: #ff0000;
+        }
+
+        .sheet-title {
+            font-size: 8pt;
+            font-weight: bold;
+            margin: 2px 0;
+        }
+
+        .sheet-info {
+            display: flex;
+            justify-content: space-between;
+            font-size: 5pt;
+        }
+
+        .dryad-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 5.5pt;
+            margin-bottom: 4px;
+        }
+
+        .dryad-table th,
+        .dryad-table td {
+            border: 1px solid black;
+            padding: 1px;
+            text-align: center;
+            height: 11px;
+        }
+
+        .dryad-table th {
+            background: #e0e0e0;
+            font-weight: bold;
+            font-size: 5pt;
+        }
+
+        .dryad-table .day-col {
+            width: 18px;
+            background: #f0f0f0;
+            font-weight: bold;
+        }
+
+        .dryad-table td.code {
+            font-family: 'Courier New', monospace;
+            letter-spacing: 0.5px;
+        }
+
+        .emergency-section {
+            border: 1px solid #8B0000;
+            padding: 3px;
+            margin-top: 4px;
+        }
+
+        .emergency-section h3 {
+            color: #8B0000;
+            font-size: 6pt;
+            margin-bottom: 3px;
+            text-align: center;
+        }
+
+        .emergency-codes {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr;
+            gap: 3px;
+        }
+
+        .emergency-code-item {
+            display: flex;
+            flex-direction: column;
+            padding: 2px;
+            background: #fff0f0;
+            border: 1px solid #8B0000;
+            font-size: 5pt;
+        }
+
+        .emergency-code-item .label {
+            font-weight: bold;
+        }
+
+        .emergency-code-item .code {
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+            color: #8B0000;
+            font-size: 6pt;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 3px;
+            font-size: 5pt;
+        }
+
+        /* Instructions Page */
+        .instructions-page {
+            padding: 0.15in;
+        }
+
+        .instructions-page h1 {
+            text-align: center;
+            font-size: 10pt;
+            margin-bottom: 8px;
+            border-bottom: 1px solid black;
+            padding-bottom: 4px;
+        }
+
+        .instructions-page h2 {
+            font-size: 7pt;
+            margin: 6px 0 4px;
+            color: #333;
+        }
+
+        .instructions-page p,
+        .instructions-page li {
+            font-family: Arial, sans-serif;
+            font-size: 6pt;
+            line-height: 1.4;
+            margin-bottom: 3px;
+        }
+
+        .instructions-page ol,
+        .instructions-page ul {
+            margin-left: 15px;
+        }
+
+        .example-box {
+            background: #f5f5f5;
+            border: 1px solid #ccc;
+            padding: 6px;
+            margin: 5px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 5.5pt;
+        }
+
+        .example-box .title {
+            font-weight: bold;
+            margin-bottom: 4px;
+            font-family: Arial, sans-serif;
+        }
+
+        .warning-box {
+            background: #fff3cd;
+            border: 1px solid #ffc107;
+            padding: 5px;
+            margin: 6px 0;
+            font-size: 5.5pt;
+        }
+
+        .warning-box ul {
+            margin-left: 12px;
+        }
+
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .phonetic-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 4px 0;
+        }
+
+        .phonetic-table td {
+            border: 1px solid #ccc;
+            padding: 1px 4px;
+            font-size: 5pt;
+        }
+
+        .phonetic-table td:first-child {
+            font-weight: bold;
+            width: 15px;
+            text-align: center;
+            background: #f0f0f0;
+        }
+    </style>
+</head>
+<body>
+    <div class="print-controls no-print">
+        <button onclick="window.print()">🖨️ Print DRYAD Sheet (7.5" x 5.1")</button>
+        <a href="/">← Back to Generator</a>
+    </div>
+
+    <!-- Page 1: DRYAD Sheet -->
+    <div class="page">
+        <div class="header">
+            <div class="classification"><%= dryad.classification %></div>
+            <div class="sheet-title">DRYAD AUTHENTICATION SYSTEM</div>
+            <div class="sheet-info">
+                <span>ID: <%= dryad.sheetId %></span>
+                <span>VALID: <%= dryad.validFrom %> to <%= dryad.validTo %></span>
+            </div>
+        </div>
+
+        <table class="dryad-table">
+            <thead>
+                <tr>
+                    <th class="day-col">D</th>
+                    <% dryad.columnLabels.forEach(function(label) { %>
+                        <th><%= label %></th>
+                    <% }); %>
+                </tr>
+            </thead>
+            <tbody>
+                <% dryad.matrix.forEach(function(row) { %>
+                    <tr>
+                        <td class="day-col"><%= row.day %></td>
+                        <% row.cells.forEach(function(cell) { %>
+                            <td class="code"><%= cell.code %></td>
+                        <% }); %>
+                    </tr>
+                <% }); %>
+            </tbody>
+        </table>
+
+        <div class="emergency-section">
+            <h3>⚠️ EMERGENCY / DURESS CODES</h3>
+            <div class="emergency-codes">
+                <div class="emergency-code-item">
+                    <span class="label">DURESS:</span>
+                    <span class="code"><%= dryad.emergencyCodes.duressCode.word %></span>
+                </div>
+                <div class="emergency-code-item">
+                    <span class="label">EMERGENCY:</span>
+                    <span class="code"><%= dryad.emergencyCodes.emergencyAuthentication.word %></span>
+                </div>
+                <div class="emergency-code-item">
+                    <span class="label">COMPROMISED:</span>
+                    <span class="code"><%= dryad.emergencyCodes.compromisedCode.word %></span>
+                </div>
+                <div class="emergency-code-item">
+                    <span class="label">ALL CLEAR:</span>
+                    <span class="code"><%= dryad.emergencyCodes.allClearCode.word %></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <span class="classification"><%= dryad.classification %></span> | DESTROY WHEN EXPIRED
+        </div>
+    </div>
+
+    <!-- Page 2: Instructions -->
+    <div class="page page-break instructions-page">
+        <h1>DRYAD INSTRUCTIONS</h1>
+
+        <div class="two-column">
+            <div>
+                <h2>How to Authenticate</h2>
+                <ol>
+                    <li>Find today's row (Day 1-31)</li>
+                    <li>Challenger sends a letter (A-Z)</li>
+                    <li>Responder reads the 2-letter code at that intersection</li>
+                    <li>Challenger verifies the response</li>
+                </ol>
+
+                <div class="example-box">
+                    <div class="title">EXAMPLE:</div>
+                    <strong>Challenger:</strong> "Authenticate GOLF"<br>
+                    <strong>Responder:</strong> "I authenticate KILO MIKE"<br>
+                    <strong>Challenger:</strong> "Roger, authenticated"
+                </div>
+
+                <h2>Emergency Codes</h2>
+                <ul>
+                    <li><strong><%= dryad.emergencyCodes.duressCode.word %>:</strong> Under coercion</li>
+                    <li><strong><%= dryad.emergencyCodes.emergencyAuthentication.word %>:</strong> Emergency auth</li>
+                    <li><strong><%= dryad.emergencyCodes.compromisedCode.word %>:</strong> Sheet compromised</li>
+                    <li><strong><%= dryad.emergencyCodes.allClearCode.word %>:</strong> All clear</li>
+                </ul>
+            </div>
+
+            <div>
+                <h2>Security</h2>
+                <div class="warning-box">
+                    <ul>
+                        <li>Never transmit the full matrix</li>
+                        <li>Protect as authentication material</li>
+                        <li>Destroy when expired</li>
+                        <li>Report if lost or stolen</li>
+                    </ul>
+                </div>
+
+                <h2>NATO Phonetic Alphabet</h2>
+                <table class="phonetic-table">
+                    <% let count = 0; %>
+                    <% for (let letter in dryad.phoneticAlphabet) { %>
+                        <% if (count % 2 === 0) { %><tr><% } %>
+                        <td><%= letter %></td>
+                        <td><%= dryad.phoneticAlphabet[letter] %></td>
+                        <% count++; %>
+                        <% if (count % 2 === 0) { %></tr><% } %>
+                    <% } %>
+                </table>
+
+                <h2>Sheet Info</h2>
+                <p><strong>ID:</strong> <%= dryad.sheetId %> | <strong>Valid:</strong> <%= dryad.validFrom %> to <%= dryad.validTo %></p>
+            </div>
+        </div>
+
+        <div class="footer">
+            <span class="classification"><%= dryad.classification %></span>
+        </div>
+    </div>
+</body>
+</html>
